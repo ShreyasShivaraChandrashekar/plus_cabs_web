@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import './CarCard.css';
 
 interface CarCardProps {
@@ -10,8 +9,6 @@ interface CarCardProps {
 }
 
 const CarCard = ({ name, image, price, capacity, features = ['A/C'] }: CarCardProps) => {
-  const [isHovered, setIsHovered] = useState(false);
-
   const handleBook = () => {
     const phoneNumber = '917349519354';
     const message = `Hello! I would like to book an *Airport Cab* service.\n\n*Vehicle Details:*\n🚗 ${name}\n💰 Price: ₹${price.toLocaleString('en-IN')}\n👥 ${capacity}\n\nPlease confirm the availability and booking details.`;
@@ -21,11 +18,7 @@ const CarCard = ({ name, image, price, capacity, features = ['A/C'] }: CarCardPr
   };
 
   return (
-    <div 
-      className="car-card"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
+    <div className="car-card">
       <div className="car-image-container">
         <img src={image} alt={name} className="car-image" loading="lazy" />
         <div className="car-overlay"></div>

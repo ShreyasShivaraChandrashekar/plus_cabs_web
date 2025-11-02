@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import './OutstationCard.css';
 
 interface OutstationCardProps {
@@ -18,8 +17,6 @@ const OutstationCard = ({
   driverBata,
   features = ['A/C'] 
 }: OutstationCardProps) => {
-  const [isHovered, setIsHovered] = useState(false);
-
   const handleBook = () => {
     const phoneNumber = '917349519354';
     const message = `Hello! I would like to book an *Outstation Cab* service.\n\n*Vehicle Details:*\n🚗 ${name}\n💰 Price: ₹${pricePerKm}/KM\n👥 ${capacity}\n💵 Driver Bata: ₹${driverBata}\n\nPlease provide more details about my trip and confirm the booking.`;
@@ -29,11 +26,7 @@ const OutstationCard = ({
   };
 
   return (
-    <div 
-      className="outstation-card"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
+    <div className="outstation-card">
       <div className="outstation-image-container">
         <img src={image} alt={name} className="outstation-image" loading="lazy" />
         <div className="outstation-overlay"></div>
