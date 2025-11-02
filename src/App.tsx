@@ -10,10 +10,18 @@ function App() {
   return (
     <div className="app">
       <Header />
-      <Hero />
-      <ServiceTabs />
-      <Testimonials />
-      <ContactUs />
+      <div id="hero">
+        <Hero />
+      </div>
+      <div id="services">
+        <ServiceTabs />
+      </div>
+      <div id="testimonials">
+        <Testimonials />
+      </div>
+      <div id="contact">
+        <ContactUs />
+      </div>
       <Footer />
     </div>
   );
