@@ -7,4 +7,14 @@
   overflow-x: hidden;
   background-color: #121214;
 }
+.app1 {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  padding-top: clamp(70px, 8vh, 90px);
+  overflow-x: hidden;
+  background-color: "white";
+}
+
 
