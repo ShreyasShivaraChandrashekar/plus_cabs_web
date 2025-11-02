@@ -1,0 +1,293 @@
+.contact-us-section {
+  width: 100%;
+  background: linear-gradient(180deg, rgba(18, 18, 20, 0.95) 0%, #121214 100%);
+  padding: clamp(3rem, 6vw, 5rem) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-us-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 107, 53, 0.3) 50%, transparent 100%);
+}
+
+.contact-us-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 3rem);
+  position: relative;
+  z-index: 1;
+}
+
+.contact-us-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
+  letter-spacing: -0.02em;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.8) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.contact-us-divider {
+  width: clamp(60px, 8vw, 80px);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff6b35, transparent);
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  border-radius: 2px;
+}
+
+.contact-form-wrapper {
+  max-width: 600px;
+  margin: 0 auto clamp(4rem, 8vw, 6rem);
+}
+
+.contact-form {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: clamp(2rem, 4vw, 3rem);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-form:hover {
+  border-color: rgba(255, 107, 53, 0.3);
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(255, 107, 53, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.form-group {
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+  width: 100%;
+}
+
+.form-group label {
+  display: block;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: clamp(0.5rem, 1.5vw, 0.75rem);
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: clamp(0.875rem, 2vw, 1rem) clamp(1rem, 2.5vw, 1.25rem);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  color: #ffffff;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 107, 53, 0.5);
+  box-shadow: 
+    0 0 0 3px rgba(255, 107, 53, 0.1),
+    0 4px 12px rgba(0, 0, 0, 0.2);
+  outline: none;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.submit-button {
+  width: 100%;
+  padding: clamp(1rem, 2.5vw, 1.25rem);
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  border: none;
+  border-radius: 12px;
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
+  margin-top: clamp(0.5rem, 2vw, 1rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.submit-button:hover::before {
+  left: 100%;
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 6px 30px rgba(255, 107, 53, 0.5),
+    0 0 20px rgba(255, 107, 53, 0.3);
+  background: linear-gradient(135deg, #ff7a4a 0%, #ffa53d 100%);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+}
+
+.airport-routes-section {
+  width: 100%;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.airport-routes-title {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: clamp(0.75rem, 2vw, 1rem);
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.3;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+.airport-routes-subtitle {
+  font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  text-align: center;
+  letter-spacing: 0.01em;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.airport-routes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: clamp(0.75rem, 2vw, 1rem);
+  width: 100%;
+}
+
+.route-item {
+  padding: clamp(0.875rem, 2vw, 1rem) clamp(1rem, 2.5vw, 1.25rem);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  font-size: clamp(0.85rem, 1.8vw, 0.95rem);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  line-height: 1.6;
+  position: relative;
+  overflow: hidden;
+}
+
+.route-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #ff6b35 0%, #f7931e 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.route-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 107, 53, 0.3);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.route-item:hover::before {
+  opacity: 1;
+}
+
+@media (max-width: 1024px) {
+  .airport-routes-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-form-wrapper {
+    max-width: 100%;
+  }
+
+  .contact-form {
+    padding: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  .airport-routes-grid {
+    grid-template-columns: 1fr;
+    gap: clamp(0.625rem, 2vw, 0.875rem);
+  }
+
+  .airport-routes-title {
+    text-align: center;
+    margin-bottom: clamp(0.625rem, 2vw, 0.875rem);
+  }
+
+  .airport-routes-subtitle {
+    text-align: center;
+    margin-bottom: clamp(1.5rem, 4vw, 2rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-us-section {
+    padding: clamp(2rem, 5vw, 3rem) 0;
+  }
+
+  .contact-form {
+    padding: clamp(1.25rem, 4vw, 1.75rem);
+  }
+
+  .form-group {
+    margin-bottom: clamp(1.25rem, 3vw, 1.75rem);
+  }
+}
+

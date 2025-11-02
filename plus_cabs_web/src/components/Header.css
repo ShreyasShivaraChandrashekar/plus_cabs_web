@@ -1,0 +1,155 @@
+.sticky-header {
+  position: sticky;
+  position: -webkit-sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 9999;
+  background: rgba(18, 18, 20, 0.85);
+  backdrop-filter: blur(10px) saturate(180%);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 1.5rem 0;
+  margin: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: background, padding, backdrop-filter;
+}
+
+.sticky-header.scrolled {
+  background: rgba(18, 18, 20, 0.98);
+  backdrop-filter: blur(25px) saturate(180%);
+  -webkit-backdrop-filter: blur(25px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+  padding: 1rem 0;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.header-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  transition: padding 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sticky-header.scrolled .header-container {
+  padding: 0 3rem;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.logo-text {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  position: relative;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sticky-header.scrolled .logo-text {
+  font-size: 1.6rem;
+  letter-spacing: 3.5px;
+}
+
+.logo-text::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 60%;
+  height: 3px;
+  background: linear-gradient(90deg, #ff6b35 0%, #f7931e 100%);
+  border-radius: 2px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 10px rgba(255, 107, 53, 0.4);
+}
+
+.sticky-header.scrolled .logo-text::after {
+  width: 70%;
+  height: 2.5px;
+  box-shadow: 0 0 15px rgba(255, 107, 53, 0.6);
+}
+
+@media (max-width: 1024px) {
+  .header-container {
+    padding: 0 2rem;
+  }
+  
+  .sticky-header.scrolled .header-container {
+    padding: 0 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sticky-header {
+    padding: 1.25rem 0;
+  }
+  
+  .sticky-header.scrolled {
+    padding: 0.9rem 0;
+  }
+  
+  .logo-text {
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+  }
+  
+  .sticky-header.scrolled .logo-text {
+    font-size: 1.25rem;
+    letter-spacing: 2.5px;
+  }
+  
+  .header-container {
+    padding: 0 1.5rem;
+  }
+  
+  .sticky-header.scrolled .header-container {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sticky-header {
+    padding: 1rem 0;
+  }
+  
+  .sticky-header.scrolled {
+    padding: 0.75rem 0;
+  }
+  
+  .logo-text {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+  }
+  
+  .sticky-header.scrolled .logo-text {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+  
+  .header-container {
+    padding: 0 1rem;
+  }
+  
+  .sticky-header.scrolled .header-container {
+    padding: 0 1rem;
+  }
+  
+  .logo-text::after {
+    width: 50%;
+  }
+  
+  .sticky-header.scrolled .logo-text::after {
+    width: 60%;
+  }
+}
