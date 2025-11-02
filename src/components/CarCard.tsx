@@ -1,5 +1,5 @@
-import { useBooking } from '../contexts/BookingContext';
-import './CarCard.css';
+import { useBooking } from "../contexts/BookingContext";
+import "./CarCard.css";
 
 interface CarCardProps {
   name: string;
@@ -7,24 +7,31 @@ interface CarCardProps {
   price: number;
   capacity: string;
   features?: string[];
+  //my first change
 }
 
-const CarCard = ({ name, image, price, capacity, features = ['A/C'] }: CarCardProps) => {
+const CarCard = ({
+  name,
+  image,
+  price,
+  capacity,
+  features = ["A/C"],
+}: CarCardProps) => {
   const { openModal } = useBooking();
 
   const handleBook = () => {
     // Map car name to vehicle option
     const vehicleMap: { [key: string]: string } = {
-      'Sedan Prime': 'Sedan A/C',
-      'SUV Base': 'SUV Ertiga',
-      'Innova Crysta': 'Innova Crysta',
-      'Innova Hycross': 'Innova Hycross Hybrid'
+      "Sedan Prime": "Sedan A/C",
+      "SUV Base": "SUV Ertiga",
+      "Innova Crysta": "Innova Crysta",
+      "Innova Hycross": "Innova Hycross Hybrid",
     };
 
     openModal({
-      bookingType: 'Airport taxi',
+      bookingType: "Airport taxi",
       vehicle: vehicleMap[name] || name,
-      serviceType: 'airport'
+      serviceType: "airport",
     });
   };
 
@@ -44,9 +51,9 @@ const CarCard = ({ name, image, price, capacity, features = ['A/C'] }: CarCardPr
           ))}
         </div>
         <div className="car-capacity">{capacity}</div>
-        <div className="car-price">₹ {price.toLocaleString('en-IN')}</div>
-        <button 
-          className="book-button" 
+        <div className="car-price">₹ {price.toLocaleString("en-IN")}</div>
+        <button
+          className="book-button"
           onClick={handleBook}
           aria-label={`Book ${name}`}
         >
@@ -59,4 +66,3 @@ const CarCard = ({ name, image, price, capacity, features = ['A/C'] }: CarCardPr
 };
 
 export default CarCard;
-
