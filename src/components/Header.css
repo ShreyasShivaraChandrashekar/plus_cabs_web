@@ -124,10 +124,68 @@
   }
 }
 
+/* Header Right Section */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
 /* Navigation Menu */
 .nav-menu {
   display: flex;
   align-items: center;
+}
+
+/* Header Book Now Button */
+.header-book-btn {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  border: none;
+  border-radius: 8px;
+  padding: 0.625rem 1.5rem;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.header-book-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.header-book-btn:hover::before {
+  left: 100%;
+}
+
+.header-book-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(255, 107, 53, 0.5);
+  background: linear-gradient(135deg, #f7931e 0%, #ff6b35 100%);
+}
+
+.header-book-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+}
+
+.sticky-header.scrolled .header-book-btn {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.85rem;
 }
 
 .nav-list {
@@ -247,6 +305,14 @@
 }
 
 @media (max-width: 768px) {
+  .header-right {
+    gap: 1rem;
+  }
+
+  .header-book-btn {
+    display: none;
+  }
+
   .mobile-menu-overlay {
     display: block;
   }
@@ -298,6 +364,22 @@
   .nav-link:hover {
     transform: translateX(8px);
     color: #ff6b35;
+  }
+
+  .nav-list::after {
+    content: '';
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.05);
+    margin: 1rem 0;
+  }
+
+  .nav-menu .header-book-btn {
+    display: block;
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
   }
 
   .sticky-header.scrolled .nav-menu {

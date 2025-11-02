@@ -4,9 +4,13 @@ import ServiceTabs from './components/ServiceTabs';
 import Testimonials from './components/Testimonials';
 import ContactUs from './components/ContactUs';
 import Footer from './components/Footer';
+import BookingForm from './components/BookingForm';
+import { BookingProvider, useBooking } from './contexts/BookingContext';
 import './App.css';
 
-function App() {
+function AppContent() {
+  const { isOpen, modalData, closeModal } = useBooking();
+
   return (
     <div className="app">
       <Header />
@@ -23,7 +27,16 @@ function App() {
         <ContactUs />
       </div>
       <Footer />
+      <BookingForm isOpen={isOpen} onClose={closeModal} initialData={modalData || undefined} />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BookingProvider>
+      <AppContent />
+    </BookingProvider>
   );
 }
 

@@ -1,3 +1,4 @@
+import { useBooking } from '../contexts/BookingContext';
 import './CarCard.css';
 
 interface CarCardProps {
@@ -9,12 +10,22 @@ interface CarCardProps {
 }
 
 const CarCard = ({ name, image, price, capacity, features = ['A/C'] }: CarCardProps) => {
+  const { openModal } = useBooking();
+
   const handleBook = () => {
-    const phoneNumber = '917349519354';
-    const message = `Hello! I would like to book an *Airport Cab* service.\n\n*Vehicle Details:*\n🚗 ${name}\n💰 Price: ₹${price.toLocaleString('en-IN')}\n👥 ${capacity}\n\nPlease confirm the availability and booking details.`;
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-    window.open(whatsappUrl, '_blank');
+    // Map car name to vehicle option
+    const vehicleMap: { [key: string]: string } = {
+      'Sedan Prime': 'Sedan A/C',
+      'SUV Base': 'SUV Ertiga',
+      'Innova Crysta': 'Innova Crysta',
+      'Innova Hycross': 'Innova Hycross Hybrid'
+    };
+
+    openModal({
+      bookingType: 'Airport taxi',
+      vehicle: vehicleMap[name] || name,
+      serviceType: 'airport'
+    });
   };
 
   return (

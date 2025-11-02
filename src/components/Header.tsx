@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
+import { useBooking } from '../contexts/BookingContext';
 import './Header.css';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { openModal } = useBooking();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -79,42 +81,55 @@ const Header = () => {
           onClick={() => setIsMobileMenuOpen(false)}
         ></div>
         
-        <nav className={`nav-menu ${isMobileMenuOpen ? 'active' : ''}`}>
-          <ul className="nav-list">
-            <li>
-              <button 
-                className="nav-link" 
-                onClick={() => scrollToSection('hero')}
-              >
-                Home
-              </button>
-            </li>
-            <li>
-              <button 
-                className="nav-link" 
-                onClick={() => scrollToSection('services')}
-              >
-                Services
-              </button>
-            </li>
-            <li>
-              <button 
-                className="nav-link" 
-                onClick={() => scrollToSection('testimonials')}
-              >
-                Testimonials
-              </button>
-            </li>
-            <li>
-              <button 
-                className="nav-link" 
-                onClick={() => scrollToSection('contact')}
-              >
-                Contact
-              </button>
-            </li>
-          </ul>
-        </nav>
+        <div className="header-right">
+          <nav className={`nav-menu ${isMobileMenuOpen ? 'active' : ''}`}>
+            <ul className="nav-list">
+              <li>
+                <button 
+                  className="nav-link" 
+                  onClick={() => scrollToSection('hero')}
+                >
+                  Home
+                </button>
+              </li>
+              <li>
+                <button 
+                  className="nav-link" 
+                  onClick={() => scrollToSection('services')}
+                >
+                  Services
+                </button>
+              </li>
+              <li>
+                <button 
+                  className="nav-link" 
+                  onClick={() => scrollToSection('testimonials')}
+                >
+                  Testimonials
+                </button>
+              </li>
+              <li>
+                <button 
+                  className="nav-link" 
+                  onClick={() => scrollToSection('contact')}
+                >
+                  Contact
+                </button>
+              </li>
+            </ul>
+          </nav>
+
+          <button 
+            className="header-book-btn"
+            onClick={() => {
+              openModal();
+              setIsMobileMenuOpen(false);
+            }}
+            aria-label="Book Now"
+          >
+            <span>Book Now</span>
+          </button>
+        </div>
 
         <button 
           className={`hamburger-menu ${isMobileMenuOpen ? 'active' : ''}`}

@@ -1,3 +1,4 @@
+import { useBooking } from '../contexts/BookingContext';
 import './OutstationCard.css';
 
 interface OutstationCardProps {
@@ -17,12 +18,24 @@ const OutstationCard = ({
   driverBata,
   features = ['A/C'] 
 }: OutstationCardProps) => {
+  const { openModal } = useBooking();
+
   const handleBook = () => {
-    const phoneNumber = '917349519354';
-    const message = `Hello! I would like to book an *Outstation Cab* service.\n\n*Vehicle Details:*\n🚗 ${name}\n💰 Price: ₹${pricePerKm}/KM\n👥 ${capacity}\n💵 Driver Bata: ₹${driverBata}\n\nPlease provide more details about my trip and confirm the booking.`;
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-    window.open(whatsappUrl, '_blank');
+    // Map car name to vehicle option
+    const vehicleMap: { [key: string]: string } = {
+      'Sedan Prime': 'Sedan A/C',
+      'SUV Base': 'SUV Ertiga',
+      'Innova Crysta': 'Innova Crysta',
+      'Innova Hycross': 'Innova Hycross Hybrid',
+      'Tempo Traveller': 'Tempo Traveller',
+      'Mini Bus': 'All Types Bus'
+    };
+
+    openModal({
+      bookingType: 'Outstation',
+      vehicle: vehicleMap[name] || name,
+      serviceType: 'outstation'
+    });
   };
 
   return (
