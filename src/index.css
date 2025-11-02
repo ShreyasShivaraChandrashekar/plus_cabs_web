@@ -42,6 +42,71 @@ html {
   background-color: #121214;
 }
 
+/* Custom Scrollbar Styling */
+/* Webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(18, 18, 20, 0.5);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff6b35 0%, #f7931e 100%);
+  border-radius: 10px;
+  border: 2px solid rgba(18, 18, 20, 0.5);
+  box-shadow: 0 0 10px rgba(255, 107, 53, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f7931e 0%, #ff6b35 100%);
+  box-shadow: 0 0 15px rgba(255, 107, 53, 0.5);
+  transform: scale(1.05);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #e85a2b 0%, #d67f1a 100%);
+  box-shadow: 0 0 20px rgba(255, 107, 53, 0.7);
+}
+
+::-webkit-scrollbar-corner {
+  background: rgba(18, 18, 20, 0.5);
+}
+
+/* Firefox */
+html,
+body {
+  scrollbar-width: thin;
+  scrollbar-color: #ff6b35 rgba(18, 18, 20, 0.5);
+}
+
+/* For better scrollbar visibility on hover */
+html:hover ::-webkit-scrollbar-thumb {
+  border: 2px solid rgba(255, 107, 53, 0.3);
+}
+
+/* Mobile scrollbar styling (smaller) */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 1.5px solid rgba(18, 18, 20, 0.5);
+  }
+}
+
+/* Dark scrollbar for specific containers if needed */
+::-webkit-scrollbar-thumb:window-inactive {
+  background: rgba(255, 107, 53, 0.5);
+  box-shadow: none;
+}
+
 @supports (font-variation-settings: normal) {
   :root {
     font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
